@@ -121,6 +121,8 @@ VLX-Flow 是面向端侧实时视频的流式多模态模型，通过**连续视
 
 StreamingBench 与 OVO-Bench 采用与官方对齐的流式评测方式，问答模式每题平均查看 64 帧。各基准指标定义不同，分数应在各自基准内比较。
 
+可用 [OVO-Bench 推理与评分脚本](scripts/eval/ovobench/README.md) 通过 Flow API 运行评测。
+
 ### 📍 引用 Trace
 
 如果您觉得 [Trace](https://arxiv.org/abs/2609.30670) 有用，请使用以下 BibTeX 进行引用：
