@@ -59,12 +59,12 @@ def token_count(usage):
     return None
 
 
-def validate_settings(settings, *, max_duration_seconds=600):
+def validate_settings(settings):
     """Validate UI settings before opening a paid API session."""
     integer_limits = {
         "interval_seconds": (1000, 2000), "batch_size": (1, 2),
         "window_size": (1, 8), "max_tokens": (1, 32),
-        "duration_seconds": (5, max_duration_seconds),
+        "duration_seconds": (5, 600),
     }
     if set(settings) != set(integer_limits) | {"model", "temperature"}:
         raise ValueError("调用参数字段不完整或包含未知字段，请重新加载界面。")
@@ -294,15 +294,13 @@ class RealtimeSession:
                  instruction="持续观看视频画面, 并描述画面内容",
                  interval_seconds=1000, batch_size=1, window_size=4,
                  temperature=0.2, max_tokens=32,
-                 use_proxy=True, on_change=None, runner=None,
-                 max_duration_seconds=600):
+                 use_proxy=True, on_change=None, runner=None):
         settings = validate_settings({
             "model": model, "duration_seconds": duration_seconds,
             "interval_seconds": interval_seconds, "batch_size": batch_size,
             "window_size": window_size, "temperature": temperature,
             "max_tokens": max_tokens,
-        }, max_duration_seconds=max_duration_seconds)
-        self.max_duration_seconds = max_duration_seconds
+        })
         self.endpoint = api_root(endpoint)
         self.api_key = api_key  # Plain Python fields: NOT synced to the frontend.
         self.video_url = video_url
@@ -418,10 +416,7 @@ class RealtimeSession:
         try:
             if settings is not None and not isinstance(settings, dict):
                 raise ValueError("调用参数必须为对象，请重新加载界面。")
-            updated = validate_settings(
-                {**self._settings(), **(settings or {})},
-                max_duration_seconds=self.max_duration_seconds,
-            )
+            updated = validate_settings({**self._settings(), **(settings or {})})
         except ValueError as exc:
             self.failure = str(exc)
             self._publish()
