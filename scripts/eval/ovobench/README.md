@@ -1,6 +1,6 @@
-# OVO-Bench evaluation with VLX-Flow
+# OVO-Bench evaluation with VLX-Flow 1.5
 
-This example uploads official OVO-Bench clips to the VLX-Flow API and scores the returned answers with OVO-Bench's scoring functions. It requires Python 3.10+, a platform API endpoint, a token, and access to a VLX-Flow model.
+This example uploads official OVO-Bench clips to the VLX-Flow 1.5 API and scores the returned answers with OVO-Bench's scoring functions. It requires Python 3.10+, a platform API endpoint, a token, and access to a VLX-Flow model.
 
 From the VLX-Flow repository root, install the client dependencies and check out the OVO-Bench revision used by this example.
 
