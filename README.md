@@ -121,6 +121,8 @@ Selected quality metrics for VLX-Flow 1.5 across three public benchmarks are sho
 
 StreamingBench and OVO-Bench use streaming evaluation aligned with official settings, with an average of 64 frames viewed per question in QA mode. Metrics differ across benchmarks; compare scores within each benchmark.
 
+Run your own API evaluation with the [OVO-Bench inference and scoring example](examples/ovobench/README.md).
+
 ### 📍 Citing Trace
 
 If you find [Trace](https://arxiv.org/abs/2609.30670) useful, please cite it using the following BibTeX:
