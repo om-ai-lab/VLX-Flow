@@ -7,8 +7,8 @@ import sys
 import unittest
 from unittest.mock import AsyncMock, patch
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from ovobench import run as ovo
+sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+from scripts.eval.ovobench import run as ovo
 
 
 def event(name, *, category="algorithm.analysis", rid="analysis", **data):

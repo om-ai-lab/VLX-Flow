@@ -12,7 +12,7 @@ import sys
 from types import SimpleNamespace
 
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "examples"))
 from flow_api import RealtimeSession, api_root, upload_video
 
 

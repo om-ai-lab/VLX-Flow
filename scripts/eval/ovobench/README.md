@@ -15,7 +15,7 @@ Follow the upstream data preparation instructions for the pre-chunked videos. Th
 Set `VLX_FLOW_API_BASE` to your platform's HTTPS API root and `VLX_FLOW_API_KEY` to your token in your environment. Start with one short QA clip from each QA group. Add `--dry-run` before the first call to check the required files without credentials or uploads.
 
 ```bash
-python examples/ovobench/run.py \
+python scripts/eval/ovobench/run.py \
   --ovo-root ../OVO-Bench \
   --ids 34 1054 \
   --output-dir /tmp/vlx-flow-ovo-smoke
